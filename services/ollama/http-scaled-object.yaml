@@ -1,0 +1,18 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: ollama
+  namespace: ml
+spec:
+  hosts:
+    - ollama.home.lab
+  scaleTargetRef:
+    name: ollama
+    kind: Deployment
+    apiVersion: apps/v1
+    service: ollama
+    port: 11434
+  replicas:
+    min: 0
+    max: 1
+  scaledownPeriod: 900  # 15 minutes idle before scaling to zero

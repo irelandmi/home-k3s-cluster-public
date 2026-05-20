@@ -1,0 +1,11 @@
+# Headlamp Helm values
+# Lightweight Kubernetes UI for home lab
+
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: headlamp.home.lab
+      paths:
+        - path: /
+          type: Prefix
